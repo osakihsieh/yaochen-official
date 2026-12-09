@@ -1,0 +1,16 @@
+{
+  "note": "Illustrative scenes developed from the client's service-card images. They are not photographs of the company's actual operations.",
+  "provider": "OpenDesign Cloud",
+  "model": "gpt-image-2",
+  "generatedAt": "2026-12-09",
+  "references": [
+    "assets/site/service-warehouse.jpg",
+    "assets/site/service-return.jpg"
+  ],
+  "files": [
+    "assets/scene/hero-warehouse.jpg",
+    "assets/scene/warehouse-scan.jpg",
+    "assets/scene/warehouse-aisle.jpg",
+    "assets/scene/returns-check.jpg"
+  ]
+}
