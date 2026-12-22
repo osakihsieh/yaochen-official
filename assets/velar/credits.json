@@ -1,0 +1,27 @@
+{
+  "note": "Hero and rising image follow the Velar reference design; warehouse photo is the client's illustrative scene asset.",
+  "reference": {
+    "design": "Velar. — Luxury Real Estate (open-design example)",
+    "source": "https://open-design.ai/plugins/example-velar-luxury-real-estate/",
+    "author": "OpenDesign"
+  },
+  "assets": [
+    {
+      "file": "hero.jpg",
+      "role": "hero background",
+      "origin": "reference example (higgs.ai / cloudfront)",
+      "processing": "resized to 1920px width, JPEG q84"
+    },
+    {
+      "file": "house.webp",
+      "role": "scroll-driven rising image",
+      "origin": "reference example (embedded base64 webp)"
+    },
+    {
+      "file": "warehouse.jpg",
+      "role": "warehouse section image",
+      "origin": "geeter-official/assets/scene/warehouse-scan.jpg",
+      "note": "AI-generated illustrative scene; not a photograph of actual operations."
+    }
+  ]
+}

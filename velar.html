@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>耀辰倉儲｜跨境物流整合服務</title>
+  <meta name="description" content="耀辰倉儲提供跨境物流整合服務：空運與海運轉運、到港提貨、台灣倉儲貼單、末端配送、金流回款與退貨處理。倉庫位於新北市五股區。" />
+  <meta name="theme-color" content="#f2ece2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800;900&family=Noto+Sans+TC:wght@300;500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* kraft paper — three light tiers */
+      --paper: #f2ece2;
+      --paper-raised: #fbf7f0;
+      --paper-sunk: #e7dfd1;
+      /* asphalt — three dark tiers */
+      --ink: #1d2124;
+      --dark: #15181a;
+      --dark-deep: #0c0e10;
+      --onDark: #eae4d9;
+      /* single accent: cargo rust */
+      --accent: #a9714f;
+      --accent-text: #8a5330;
+      --accent-on-dark: #c99270;
+      --black: #000000;
+      --white: #ffffff;
+      --muted: #5f666b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--paper); }
+    body { overflow-x: clip; font-family: 'Inter', 'Noto Sans TC', sans-serif; color: var(--ink); }
+    img { display: block; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    a { text-decoration: none; color: inherit; }
+
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+    /* ---------- Preloader ---------- */
+    .preloader {
+      position: fixed; inset: 0; z-index: 100; background: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 1.5s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+    .pre-word { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-size: 2.6rem; color: var(--white);
+      letter-spacing: -0.02em; display: inline-flex; align-items: center; font-weight: 900; }
+    .pre-word .l { opacity: 0; }
+    .pre-cursor { display: inline-block; width: 3px; height: 1.1em; background: var(--white);
+      border-radius: 2px; margin-left: 2px; animation: blink 0.7s step-end infinite; }
+
+    /* ---------- Nav ---------- */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 24px; }
+    @media (min-width:768px){ .nav{ padding: 24px 40px; } }
+    @media (min-width:1024px){ .nav{ padding: 24px 64px; } }
+    .nav-logo { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-size: 1.25rem; font-weight: 900;
+      transition: color 0.35s ease; }
+    .nav-toggle { display: flex; flex-direction: column; gap: 7px; width: 28px; align-items: flex-end; }
+    .nav-toggle .ln { width: 28px; height: 1px; background: currentColor; transition: width 0.3s ease, background 0.35s ease; }
+    .nav-toggle:hover .ln.top { width: 20px; }
+    .nav-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 4px; }
+    .nav-toggle-color { transition: color 0.35s ease; }
+
+    .menu { position: fixed; inset: 0; z-index: 40; background: var(--paper);
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .menu.open { display: flex; }
+    .menu a { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-size: 2.25rem; font-weight: 300;
+      letter-spacing: 0.1em; color: var(--black); transition: color 0.2s ease; }
+    .menu a:hover { color: var(--muted); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; min-height: 100vh; overflow: visible;
+      background-image: var(--bg); background-size: cover; background-position: center center; background-repeat: no-repeat; }
+    .hero-text-block { position: relative; z-index: 10; opacity: 0; transform: translateY(-28px); }
+    .hero-text-block.in { opacity: 1; transform: translateY(0);
+      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s, transform 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s; }
+    .hero-heading-top { display: flex; align-items: flex-end; justify-content: space-between;
+      padding: 0 24px; margin-bottom: -0.04em; }
+    @media (min-width:768px){ .hero-heading-top{ padding: 0 40px; } }
+    @media (min-width:1024px){ .hero-heading-top{ padding: 0 64px; } }
+    .hero-own-the { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 900; text-transform: uppercase;
+      color: var(--black); letter-spacing: -0.03em; line-height: 1; }
+    .hero-subtitle-desktop { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 700; text-align: right;
+      font-size: clamp(10px, 0.95vw, 14px); max-width: 360px; opacity: 0.7; line-height: 1.6;
+      margin-bottom: 0.2em; letter-spacing: 0.02em; color: var(--black); }
+    .hero-headline-wrap { overflow: hidden; }
+    .hero-extraordinary { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 900; text-transform: uppercase;
+      color: var(--black); letter-spacing: -0.03em; padding: 0 24px; }
+    @media (min-width:768px){ .hero-extraordinary{ padding: 0 40px; } }
+    @media (min-width:1024px){ .hero-extraordinary{ padding: 0 64px; } }
+    .hero-subtitle-mobile { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 500; padding: 0 24px;
+      font-size: clamp(12px, 3vw, 15px); opacity: 0.65; margin-top: 0.9em; color: var(--black); }
+
+    @media (max-width: 639px) {
+      .hero-subtitle-desktop { display: none !important; }
+      .hero-subtitle-mobile  { display: block !important; }
+      .hero-text-block { padding-top: 90px !important; }
+      .hero-heading-top { justify-content: flex-start !important; }
+      .hero-own-the { font-size: 7.5vw !important; }
+      .hero-extraordinary { font-size: 14.5vw !important; white-space: normal !important; word-break: break-word !important; line-height: 0.95 !important; }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .hero-subtitle-desktop { display: none !important; }
+      .hero-subtitle-mobile  { display: block !important; }
+      .hero-text-block { padding-top: 110px !important; }
+      .hero-heading-top { justify-content: flex-start !important; }
+      .hero-own-the { font-size: 5.5vw !important; }
+      .hero-extraordinary { font-size: 11vw !important; white-space: normal !important; word-break: break-word !important; line-height: 0.95 !important; }
+    }
+    @media (min-width: 1024px) {
+      .hero-subtitle-desktop { display: block !important; }
+      .hero-subtitle-mobile  { display: none !important; }
+      .hero-text-block { padding-top: calc(28vh - 50px) !important; }
+      .hero-own-the { font-size: 3vw !important; }
+      .hero-extraordinary { font-size: clamp(48px, 6.4vw, 9vw) !important; white-space: nowrap !important; line-height: 0.92 !important; }
+    }
+
+    /* ---------- Rising image (scroll-driven, fixed) ---------- */
+    .house-wrap { position: fixed; z-index: 1; pointer-events: none; will-change: transform;
+      bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-width: 1400px; }
+    .house-inner { transform: translateY(102vh); }
+    .house-inner.lifting { transform: translateY(0);
+      transition: transform 1.5s cubic-bezier(0.45,0,0.15,1) 0.4s; }
+    .house-inner.lift-done { transition: none; }
+    .house-inner img { width: 100%; height: auto; }
+
+    /* ---------- Dark statement + stats (sticky) ---------- */
+    .s2-outer { position: relative; height: 200vh; z-index: 20; }
+    .s2-spacer { height: 4vh; background: var(--dark); }
+    .s2-section { position: sticky; top: 0; height: 100vh; background: var(--dark); overflow: hidden; }
+    .s2-content { position: relative; z-index: 2; display: flex; flex-direction: column; padding: 0 24px;
+      padding-top: clamp(30px, 4vw, 60px); padding-bottom: clamp(60px, 8vw, 120px); }
+    @media (min-width:768px){ .s2-content{ padding-left: 40px; padding-right: 40px; } }
+    @media (max-width:767px){ .s2-content{ padding-top: 72px; } .s2-stats-row{ margin-top: 24px; } }
+    @media (min-width:1024px){ .s2-content{ padding-left: 64px; padding-right: 64px; } }
+    .s2-statement-wrap { max-width: 1200px; margin: 0 auto; width: 100%; padding-left: 25%; }
+    .s2-statement { font-family: 'Inter', 'Noto Sans TC', sans-serif; font-weight: 300; color: var(--onDark);
+      letter-spacing: -0.02em; line-height: 1.45; white-space: nowrap; font-size: clamp(22px, 2.6vw, 42px); }
+    .s2-stats-row { max-width: 1200px; margin: 0 auto; width: 100%; padding-left: 25%;
+      margin-top: clamp(48px, 6vw, 80px); display: flex; }
+    .s2-stat { flex: 1; }
+    .s2-stat + .s2-stat { border-left: 1px solid rgba(255,255,255,0.2); padding-left: clamp(20px, 2.5vw, 40px); }
+    .s2-num { font-family: 'Inter', sans-serif; font-weight: 300; color: var(--white);
+      font-size: clamp(36px, 4.5vw, 72px); line-height: 1.1; }
+    .s2-num .suffix { font-size: 0.5em; margin-left: 0.08em; vertical-align: 0.18em; }
+    .s2-label { font-family: 'Inter', 'Noto Sans TC', sans-serif; font-weight: 400; color: rgba(255,255,255,0.6);
+      font-size: clamp(12px, 1.1vw, 16px); margin-top: clamp(4px, 0.5vw, 8px); letter-spacing: 0.01em; }
+    @media (max-width: 767px) {
+      .s2-statement-wrap, .s2-stats-row { padding-left: 0 !important; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .s2-statement-wrap, .s2-stats-row { padding-left: 15% !important; }
+      .s2-section { min-height: 70vh; }
+    }
+
+    @media (max-width: 767px) {
+      .s2-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+      .s2-stat + .s2-stat { border-left: 0; padding-left: 0; }
+      .s2-stat + .s2-stat { border-left: 1px solid rgba(255,255,255,0.2); padding-left: 12px; }
+      .s2-num { font-size: clamp(24px, 6.4vw, 34px); }
+      .s2-label { font-size: 11px; line-height: 1.35; }
+    }
+
+    /* ---------- Route ---------- */
+    .route { position: relative; z-index: 26; background: var(--paper-sunk);
+      padding: clamp(64px, 9vw, 120px) 0; }
+    .route-inner, .warehouse-inner, .why-inner, .cta-inner { padding: 0 24px; }
+    @media (min-width:768px){ .route-inner, .warehouse-inner, .why-inner, .cta-inner{ padding: 0 40px; } }
+    @media (min-width:1024px){ .route-inner, .warehouse-inner, .why-inner, .cta-inner{ padding: 0 64px; } }
+    .section-eyebrow { font-size: 12px; letter-spacing: 0.16em; margin-bottom: 14px; }
+    .route .section-eyebrow { color: var(--accent-text); }
+    .route h2, .warehouse h2, .why h2, .cta h2 { font-family: 'Syne', 'Noto Sans TC', sans-serif;
+      font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; }
+    .route h2 { font-size: clamp(26px, 3.6vw, 52px); color: var(--black); }
+    .route-lead { max-width: 560px; margin-top: 16px; font-size: 15px; line-height: 1.9; color: rgba(29,33,36,0.72); }
+    .route-track { margin-top: clamp(32px, 4.5vw, 56px); display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(29,33,36,0.22); }
+    .route-step { padding: clamp(20px, 2.4vw, 30px) clamp(18px, 2.2vw, 28px) 0 0; }
+    .route-step + .route-step { border-left: 1px solid rgba(29,33,36,0.22); padding-left: clamp(18px, 2.2vw, 28px); }
+    .rs-en { font-family: 'Syne', sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(29,33,36,0.7); }
+    .rs-t { display: block; margin-top: 10px; font-size: clamp(19px, 2vw, 26px); font-weight: 700; color: var(--black); }
+    .rs-d { display: block; margin-top: 8px; font-size: 14px; line-height: 1.7; color: rgba(29,33,36,0.72); }
+    .route-link { margin-top: clamp(28px, 3.5vw, 44px); }
+    .route-link a { font-size: 14px; color: var(--ink); border-bottom: 1px solid currentColor; padding-bottom: 3px; transition: color 0.2s ease; }
+    .route-link a:hover { color: var(--black); }
+    @media (max-width: 767px) {
+      .route-track { grid-template-columns: 1fr; border-top: 0; }
+      .route-step { padding: 20px 0; border-top: 1px solid rgba(29,33,36,0.22); }
+      .route-step + .route-step { border-left: 0; padding-left: 0; }
+    }
+
+    /* ---------- Warehouse ---------- */
+    .warehouse { position: relative; z-index: 26; background: var(--paper-raised); padding: clamp(72px, 10vw, 140px) 0; }
+    .warehouse-grid { display: grid; grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .warehouse figure { margin: 0; border-radius: 14px; overflow: hidden; }
+    .warehouse img { width: 100%; height: auto; display: block; }
+    .warehouse .section-eyebrow { color: var(--accent-text); }
+    .warehouse h2 { font-size: clamp(26px, 3.6vw, 52px); color: var(--black); }
+    .warehouse p { margin-top: 16px; max-width: 440px; font-size: 15px; line-height: 1.9; color: rgba(29,33,36,0.72); }
+    .addr { margin-top: clamp(24px, 3vw, 36px); padding-top: clamp(20px, 2.4vw, 28px); border-top: 1px solid rgba(29,33,36,0.2); }
+    .addr-label { display: block; font-size: 12px; letter-spacing: 0.14em; color: rgba(29,33,36,0.7); margin-bottom: 8px; }
+    .addr strong { display: block; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.7; font-weight: 700; color: var(--black); }
+    .addr a { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--ink);
+      border-bottom: 1px solid currentColor; padding-bottom: 3px; transition: opacity 0.2s ease; }
+    .addr a:hover { opacity: 0.6; }
+    @media (max-width: 899px) { .warehouse-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- Why us ---------- */
+    .why { position: relative; z-index: 26; background: var(--paper); padding: 0 0 clamp(72px, 10vw, 140px); }
+    .why-head { border-top: 1px solid rgba(29,33,36,0.2); padding-top: clamp(40px, 5vw, 64px);
+      margin-bottom: clamp(28px, 3.5vw, 44px); }
+    .why .section-eyebrow { color: var(--accent-text); }
+    .why h2 { font-size: clamp(26px, 3.6vw, 52px); color: var(--black); }
+    .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
+    .why-point .pn { font-family: 'Syne', sans-serif; font-size: 12px; letter-spacing: 0.14em; color: var(--accent-text); }
+    .why-point h3 { margin-top: 12px; font-size: clamp(18px, 1.8vw, 22px); font-weight: 700; color: var(--black); }
+    .why-point p { margin-top: 8px; font-size: 14px; line-height: 1.8; color: rgba(29,33,36,0.72); }
+    @media (max-width: 767px) { .why-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+    /* ---------- Closing CTA ---------- */
+    .cta { position: relative; z-index: 26; background: var(--dark); padding: clamp(72px, 10vw, 140px) 0; }
+    .cta h2 { font-size: clamp(32px, 5vw, 76px); line-height: 1.02; color: var(--white); }
+    .cta a { display: inline-block; margin-top: clamp(24px, 3vw, 36px); font-size: 15px; color: var(--onDark);
+      border-bottom: 1px solid currentColor; padding-bottom: 4px; transition: color 0.2s ease; }
+    .cta a:hover { color: var(--white); }
+
+    /* ---------- Services index ---------- */
+    .services { position: relative; z-index: 26; background: var(--paper);
+      padding: clamp(72px, 10vw, 140px) 0; }
+    .services-inner { padding: 0 24px; }
+    @media (min-width:768px){ .services-inner{ padding: 0 40px; } }
+    @media (min-width:1024px){ .services-inner{ padding: 0 64px; } }
+    .services-layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .services-head { position: sticky; top: clamp(88px, 12vh, 140px); }
+    .services-head .eyebrow { font-size: 12px; letter-spacing: 0.16em; color: var(--accent-text); margin-bottom: 16px; }
+    .services-head h2 { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 900;
+      font-size: clamp(30px, 4.2vw, 58px); line-height: 1.06; letter-spacing: -0.03em; color: var(--black); }
+    .services-intro { margin-top: 20px; max-width: 320px; font-size: 15px; line-height: 1.9;
+      color: rgba(29,33,36,0.72); }
+    .services-head .head-link { display: inline-block; margin-top: 28px; font-size: 14px; color: var(--ink);
+      border-bottom: 1px solid currentColor; padding-bottom: 3px; transition: opacity 0.2s ease; }
+    .services-head .head-link:hover { opacity: 0.6; }
+    .services-list { list-style: none; border-top: 1px solid rgba(29,33,36,0.2); }
+    .services-list li a { display: grid; grid-template-columns: 56px minmax(0, 1fr) 44px;
+      align-items: center; gap: 16px; padding: clamp(20px, 2.4vw, 28px) 12px;
+      border-bottom: 1px solid rgba(29,33,36,0.2);
+      transition: background 0.25s ease, padding 0.25s ease; }
+    .services-list li a:hover { background: var(--white); padding-left: 20px; }
+    .services-list li a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+    .services-list .sn { font-family: 'Syne', sans-serif; font-size: 13px; letter-spacing: 0.08em;
+      color: var(--accent-text); }
+    .services-list h3 { font-size: clamp(18px, 1.9vw, 24px); font-weight: 700; letter-spacing: -0.01em; color: var(--black); }
+    .services-list p { font-size: 14px; line-height: 1.7; color: rgba(29,33,36,0.72); margin-top: 5px; }
+    .services-list .go { justify-self: end; display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border: 1px solid rgba(29,33,36,0.22); border-radius: var(--radius-pill, 9999px);
+      font-size: 15px; color: var(--ink); transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+    .services-list li a:hover .go { background: var(--accent); border-color: var(--accent); color: var(--white); }
+    @media (max-width: 1023px) {
+      .services-layout { grid-template-columns: 1fr; }
+      .services-head { position: static; }
+      .services-intro { max-width: none; }
+    }
+    @media (max-width: 639px) {
+      .services-list li a { grid-template-columns: 40px minmax(0, 1fr) 36px; gap: 12px; padding-left: 4px; }
+      .services-list li a:hover { padding-left: 8px; }
+      .services-list .go { width: 30px; height: 30px; font-size: 13px; }
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer { position: relative; z-index: 26; background: var(--dark-deep);
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding: clamp(56px, 8vw, 104px) 0 clamp(22px, 3vw, 32px); }
+    .footer-inner { padding: 0 24px; }
+    @media (min-width:768px){ .footer-inner{ padding: 0 40px; } }
+    @media (min-width:1024px){ .footer-inner{ padding: 0 64px; } }
+    .footer-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: clamp(24px, 4vw, 48px); padding-bottom: clamp(40px, 5vw, 64px);
+      border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .footer-logo { display: inline-block; font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 900;
+      font-size: clamp(44px, 6vw, 88px); line-height: 0.9; letter-spacing: -0.03em;
+      color: var(--white); transition: opacity 0.2s ease; }
+    .footer-logo:hover { opacity: 0.72; }
+    .footer-logo:focus-visible { outline: 2px solid var(--white); outline-offset: 8px; }
+    .footer-tag { max-width: 340px; font-size: 14px; line-height: 1.9; letter-spacing: 0.02em;
+      color: rgba(255,255,255,0.6); text-align: right; }
+    .footer-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(24px, 4vw, 48px); padding: clamp(40px, 5vw, 64px) 0;
+      border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .footer-col h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a { font-size: 14px; line-height: 1.6; color: var(--onDark); }
+    .footer-col a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+    .footer-col a:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+    .footer-col address { font-style: normal; font-size: 14px; line-height: 1.8; color: var(--onDark); }
+    .footer-col .legal { display: block; margin-top: 10px; font-size: 12.5px; color: rgba(255,255,255,0.5); line-height: 1.8; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      padding-top: clamp(18px, 2.4vw, 24px); font-size: 12px; letter-spacing: 0.03em; color: rgba(255,255,255,0.5); }
+    @media (max-width: 1023px) { .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 639px) { .footer-tag { text-align: left; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preloader, .hero-text-block, .house-inner { transition-duration: 0.01s !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== PRELOADER ===== -->
+  <div class="preloader" id="preloader">
+    <div class="pre-word" id="preWord"></div>
+  </div>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <div class="nav-logo" id="navLogo">耀辰倉儲</div>
+    <button class="nav-toggle nav-toggle-color" id="navToggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="menu">
+      <span class="ln top"></span><span class="ln bot"></span>
+    </button>
+  </nav>
+  <div class="menu" id="menu">
+    <a href="services.html">服務項目</a>
+    <a href="process.html">物流流程</a>
+    <a href="warehouse.html">倉儲配送</a>
+    <a href="contact.html">聯絡資訊</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-text-block" id="heroText">
+      <div class="hero-heading-top">
+        <div class="hero-own-the">跨境物流</div>
+        <div class="hero-subtitle-desktop">空運、海運、提貨、倉儲、配送<br>與金流回款，六個環節彼此銜接。</div>
+      </div>
+      <div class="hero-headline-wrap">
+        <div class="hero-extraordinary">從海外到台灣</div>
+      </div>
+      <div class="hero-subtitle-mobile">空運・海運・提貨・倉儲・配送・金流，<br>一段一段接好。</div>
+    </div>
+  </section>
+
+  <!-- ===== DARK STATEMENT + STATS ===== -->
+  <div class="s2-outer" id="s2outer">
+    <div class="s2-spacer"></div>
+    <div class="s2-section" id="darkSection">
+      <div class="house-wrap" id="houseWrap">
+        <div class="house-inner" id="houseInner">
+          <img id="houseImg" src="assets/velar/house.webp" alt="建築影像（參考站示意素材）" width="1200" height="675">
+        </div>
+      </div>
+      <div class="s2-content">
+        <div class="s2-statement-wrap">
+          <div class="s2-statement">物流多半是安靜的。<br>貨到了，單貼好了，<br>錢也回來了。<br>這是我們每天在做的事。</div>
+        </div>
+        <div class="s2-stats-row">
+          <div class="s2-stat"><div class="s2-num" data-end="6" data-suffix="個">0<span class="suffix">個</span></div><div class="s2-label">整合服務環節</div></div>
+          <div class="s2-stat"><div class="s2-num" data-end="2" data-suffix="種">0<span class="suffix">種</span></div><div class="s2-label">國際運輸模式</div></div>
+          <div class="s2-stat"><div class="s2-num" data-end="3" data-suffix="種">0<span class="suffix">種</span></div><div class="s2-label">配送通路</div></div>
+          <div class="s2-stat"><div class="s2-num" data-end="1" data-suffix="個">0<span class="suffix">個</span></div><div class="s2-label">台灣倉儲據點</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="services" aria-labelledby="services-title">
+    <div class="services-inner">
+      <div class="services-layout">
+        <div class="services-head">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">六個環節，<br>一段一段做好。</h2>
+          <p class="services-intro">從海外運輸、到港提貨到倉儲、配送與金流，六項服務在同一條線上接力。</p>
+          <a class="head-link" href="services.html">查看服務細節</a>
+        </div>
+        <ul class="services-list">
+          <li><a href="services.html#svc-transport"><span class="sn">01</span><div><h3>海外運輸</h3><p>依商品特性、時效與成本，安排空運或海運轉運至台灣。</p></div><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="services.html#svc-pickup"><span class="sn">02</span><div><h3>到港提貨</h3><p>貨抵機場或港口後安排派車，把貨拉回五股倉庫。</p></div><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="services.html#svc-warehouse"><span class="sn">03</span><div><h3>倉儲作業</h3><p>入庫管理與面單張貼，完成出貨前的準備。</p></div><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="services.html#svc-delivery"><span class="sn">04</span><div><h3>末端配送</h3><p>宅配、超商取貨與電商指定通路，依需求彈性安排。</p></div><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="services.html#svc-payment"><span class="sn">05</span><div><h3>金流回款</h3><p>銀行虛擬帳號、商品到貨付款與代收款項回款。</p></div><span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="services.html#svc-return"><span class="sn">06</span><div><h3>逆物流</h3><p>退貨暫存、商品整理與二次派送。</p></div><span class="go" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="route" aria-labelledby="route-title">
+    <div class="route-inner">
+      <p class="section-eyebrow">The route</p>
+      <h2 id="route-title">從海外到收件人，<br>一條安穩的路。</h2>
+      <p class="route-lead">依商品運輸方式安排到港提貨，再由台灣倉庫銜接後段配送，讓每一個環節都有明確的交接點。</p>
+      <div class="route-track">
+        <div class="route-step">
+          <span class="rs-en">Overseas</span>
+          <span class="rs-t">海外集貨</span>
+          <span class="rs-d">商品備貨與出貨安排</span>
+        </div>
+        <div class="route-step">
+          <span class="rs-en">Wugu warehouse</span>
+          <span class="rs-t">台灣倉庫</span>
+          <span class="rs-d">入庫、貼單與出貨準備</span>
+        </div>
+        <div class="route-step">
+          <span class="rs-en">Last mile</span>
+          <span class="rs-t">末端配送</span>
+          <span class="rs-d">宅配、超商或電商通路</span>
+        </div>
+      </div>
+      <p class="route-link"><a href="process.html">看完整的五段流程</a></p>
+    </div>
+  </section>
+
+  <section class="warehouse" aria-labelledby="warehouse-title">
+    <div class="warehouse-inner">
+      <div class="warehouse-grid">
+        <figure>
+          <img src="assets/warehouse.jpg" width="1600" height="1200" alt="情境示意：工作人員以條碼掃描器讀取貨箱上的出貨標籤，旁邊是標籤機" loading="lazy">
+        </figure>
+        <div>
+          <p class="section-eyebrow">Warehouse · Wugu</p>
+          <h2 id="warehouse-title">入庫、貼單，<br>完成出貨準備。</h2>
+          <p>商品從機場或港口進來，在五股倉庫完成入庫、貼單與出貨準備，再依指定通路交寄或派送。</p>
+          <div class="addr">
+            <span class="addr-label">倉庫地址</span>
+            <strong>新北市五股區<br>凌雲路二段 28-23 號</strong>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=新北市五股區凌雲路二段28-23號" target="_blank" rel="noopener">在地圖中開啟</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-title">
+    <div class="why-inner">
+      <div class="why-head">
+        <p class="section-eyebrow">Why us</p>
+        <h2 id="why-title">把跨境的複雜，<br>留在我們這邊。</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-point">
+          <span class="pn">01</span>
+          <h3>一站式整合</h3>
+          <p>運輸、提貨、倉儲、配送、金流與退貨，整合成一站式服務。</p>
+        </div>
+        <div class="why-point">
+          <span class="pn">02</span>
+          <h3>空海並行</h3>
+          <p>依商品特性、時效與成本，選擇合適的國際運輸模式。</p>
+        </div>
+        <div class="why-point">
+          <span class="pn">03</span>
+          <h3>彈性回款</h3>
+          <p>銀行虛擬帳號、商品到貨付款與代收款項回款，依通路規範安排週結或月結。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="cta-inner">
+      <h2 id="cta-title">從海外到台灣，<br>看看貨怎麼走。</h2>
+      <a href="process.html">了解物流流程</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a class="footer-logo" href="index.html">耀辰倉儲</a>
+        <p class="footer-tag">跨境物流整合服務。<br>從海外到台灣，一段一段接好。</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>服務</h3>
+          <ul>
+            <li><a href="services.html#svc-transport">海外運輸</a></li>
+            <li><a href="services.html#svc-pickup">到港提貨</a></li>
+            <li><a href="services.html#svc-warehouse">倉儲作業</a></li>
+            <li><a href="services.html#svc-delivery">末端配送</a></li>
+            <li><a href="services.html#svc-payment">金流回款</a></li>
+            <li><a href="services.html#svc-return">逆物流</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>頁面</h3>
+          <ul>
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="services.html">服務項目</a></li>
+            <li><a href="process.html">物流流程</a></li>
+            <li><a href="warehouse.html">倉儲配送</a></li>
+            <li><a href="contact.html">聯絡資訊</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>倉庫</h3>
+          <address>新北市五股區<br>凌雲路二段 28-23 號</address>
+        </div>
+        <div class="footer-col">
+          <h3>公司</h3>
+          <address>耀辰倉儲有限公司
+            <span class="legal">統一編號 60312782</span>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 耀辰倉儲有限公司</span>
+        <span>跨境物流整合服務 · 空運 · 海運 · 倉儲 · 配送 · 金流 · 逆物流</span>
+        <span>影像沿用參考站素材，正式上線前請替換為自家影像。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BG_IMG = 'assets/velar/hero.jpg';
+    document.getElementById('hero').style.setProperty('--bg', `url("${BG_IMG}")`);
+
+    /* ---------- Preloader typewriter ---------- */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const FULL_TEXT = '耀辰倉儲';
+    const CHAR_INTERVAL = reduceMotion ? 0 : 140;
+    const TYPE_START = reduceMotion ? 0 : 600;
+    const LIFT_AT = reduceMotion ? 300 : TYPE_START + [...FULL_TEXT].length * CHAR_INTERVAL + 700;
+    const preWord = document.getElementById('preWord');
+    const letterEls = [];
+    for (const ch of FULL_TEXT) {
+      const s = document.createElement('span'); s.className = 'l' + (ch === '.' ? ' dot' : ''); s.textContent = ch;
+      preWord.appendChild(s); letterEls.push(s);
+    }
+    const cursor = document.createElement('span'); cursor.className = 'pre-cursor'; preWord.appendChild(cursor);
+
+    letterEls.forEach((el, i) => setTimeout(() => { el.style.opacity = 1; }, TYPE_START + i * CHAR_INTERVAL));
+    setTimeout(() => { cursor.style.display = 'none'; }, Math.max(LIFT_AT - 150, 0));
+
+    const preloader = document.getElementById('preloader');
+    const houseInner = document.getElementById('houseInner');
+    const heroText = document.getElementById('heroText');
+
+    setTimeout(() => {
+      preloader.style.transform = 'translateY(-100%)';
+      houseInner.classList.add('lifting');
+    }, LIFT_AT);
+    setTimeout(() => { heroText.classList.add('in'); }, LIFT_AT + (reduceMotion ? 0 : 1300));
+
+    let liftDone = false;
+    setTimeout(() => {
+      liftDone = true;
+      preloader.style.transition = 'none';
+      houseInner.classList.add('lift-done');
+      updateHousePosition();
+    }, LIFT_AT + (reduceMotion ? 0 : 2100));
+
+    /* ---------- Nav scroll color (dark sections at viewport top) ---------- */
+    const navLogo = document.getElementById('navLogo');
+    const navToggle = document.getElementById('navToggle');
+    const darkRefs = [document.getElementById('darkSection'), ...document.querySelectorAll('.cta, .site-footer')];
+    function updateNavColor() {
+      const onDark = darkRefs.some(el => { const r = el.getBoundingClientRect(); return r.top <= 0 && r.bottom > 0; });
+      const c = onDark ? 'var(--white)' : 'var(--ink)';
+      navLogo.style.color = c; navToggle.style.color = c;
+    }
+
+    /* ---------- Menu toggle ---------- */
+    const menu = document.getElementById('menu');
+    let menuOpen = false;
+    navToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      menu.classList.toggle('open', menuOpen);
+      navToggle.setAttribute('aria-expanded', String(menuOpen));
+      navToggle.innerHTML = menuOpen
+        ? '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+        : '<span class="ln top"></span><span class="ln bot"></span>';
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menuOpen = false; menu.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); navToggle.innerHTML = '<span class="ln top"></span><span class="ln bot"></span>'; }));
+
+    /* ---------- Scroll-driven rising image ---------- */
+    const houseWrap = document.getElementById('houseWrap');
+    const houseImg = document.getElementById('houseImg');
+    const hero = document.getElementById('hero');
+    function smoothstep(t){ return t*t*(3-2*t); }
+    function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+    function updateHousePosition() {
+      if (!liftDone) return;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const baseW = Math.max(vw, 1400);
+      const heroRect = hero.getBoundingClientRect();
+      const heroH = heroRect.height;
+      const darkRect = document.getElementById('darkSection').getBoundingClientRect();
+      const imgH = houseImg.offsetHeight || (baseW * (houseImg.naturalHeight / houseImg.naturalWidth)) || 600;
+
+      const triggerPoint = -(heroH * 0.30);
+      const endPoint = heroRect.top - (darkRect.bottom - vh);
+      const progress = clamp((heroRect.top - triggerPoint) / (endPoint - triggerPoint), 0, 1);
+
+      if (progress <= 0) {
+        houseWrap.style.top = ''; houseWrap.style.left = '';
+        houseWrap.style.bottom = '0'; houseWrap.style.transform = 'translateX(-50%)';
+        houseWrap.style.transformOrigin = '';
+        return;
+      }
+      const t = smoothstep(smoothstep(progress));
+      const startX = (vw - baseW) / 2, startY = vh - imgH;
+      const finalScale = 1.45;
+      const finalX = (vw - baseW * finalScale) / 2;
+      const ROOF = 0.419; /* 圖片上半部為透明天空，實際屋頂線位置 */
+      let roofTarget = vh * 0.58;
+      if (vw < 768) {
+        const statsBottom = document.querySelector('.s2-stats-row').getBoundingClientRect().bottom;
+        roofTarget = Math.min(vh * 0.82, Math.max(vh * 0.56, statsBottom + 16));
+      }
+      const finalY = roofTarget - imgH * finalScale * ROOF;
+
+      const currentX = startX + (finalX - startX) * t;
+      const currentY = startY + (finalY - startY) * t;
+      const currentScale = 1 + (finalScale - 1) * t;
+
+      houseWrap.style.bottom = 'auto'; houseWrap.style.left = '0'; houseWrap.style.top = '0';
+      houseWrap.style.transform = `translate(${currentX}px, ${currentY}px) scale(${currentScale})`;
+      houseWrap.style.transformOrigin = 'top left';
+    }
+    window.addEventListener('scroll', () => { updateNavColor(); updateHousePosition(); }, { passive: true });
+    window.addEventListener('resize', updateHousePosition, { passive: true });
+    updateNavColor();
+
+    /* ---------- CountUp (IntersectionObserver) ---------- */
+    const nums = document.querySelectorAll('.s2-num');
+    const countObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target; const end = +el.dataset.end; const suffix = el.dataset.suffix || '';
+          const dur = reduceMotion ? 0 : 2000; const t0 = performance.now();
+          function step(now){
+            const p = dur === 0 ? 1 : clamp((now - t0) / dur, 0, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.innerHTML = Math.round(eased * end) + '<span class="suffix">' + suffix + '</span>';
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+          countObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.3 });
+    nums.forEach(n => countObs.observe(n));
+  </script>
+</body>
+</html>
