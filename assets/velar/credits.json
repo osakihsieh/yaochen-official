@@ -22,6 +22,25 @@
       "role": "warehouse section image",
       "origin": "geeter-official/assets/scene/warehouse-scan.jpg",
       "note": "AI-generated illustrative scene; not a photograph of actual operations."
+    },
+    {
+      "file": "hero-subject.png",
+      "role": "hero foreground — warehouse staff scanning parcels (right)",
+      "origin": "geeter-official/assets/scene/hero-warehouse.jpg",
+      "processing": "person cut out via Vision segmentation, right-edge anchored"
+    },
+    {
+      "file": "hero-pallet.png",
+      "role": "hero foreground — electric pallet jack with cargo (left)",
+      "origin": "AI-generated via OpenDesign Cloud (vela/gpt-image-2)",
+      "processing": "green-screen key + auto-crop",
+      "note": "AI-generated illustrative equipment; not a photograph of actual operations."
+    },
+    {
+      "file": "house-cut.png",
+      "role": "hero foreground — red building band at the bottom",
+      "origin": "reference example (embedded base64 webp, house.webp) — same asset as the rising image",
+      "processing": "white sky keyed out to transparency for compositing"
     }
   ]
 }
