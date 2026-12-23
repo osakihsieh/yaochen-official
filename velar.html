@@ -88,45 +88,47 @@
       object-position: 34% 45%; z-index: 20; pointer-events: none;
       transform-origin: 50% 45%; will-change: transform;
       filter: drop-shadow(0 10px 26px rgba(14,22,30,0.20)) drop-shadow(0 2px 5px rgba(14,22,30,0.10)); }
-    .hero-text-block { position: relative; z-index: 30; opacity: 0; transform: translateY(-28px); }
+    .hero-text-block { position: relative; z-index: 5; opacity: 0; transform: translateY(-28px); }
     .hero-text-block.in { opacity: 1; transform: translateY(0);
       transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s, transform 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s; }
     .hero-extraordinary { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 900; text-transform: uppercase;
-      color: var(--black); letter-spacing: -0.03em; padding: 0 24px; display: block;
+      color: var(--white); letter-spacing: -0.03em; padding: 0 24px; display: block;
       margin-top: clamp(10px, 1.2vw, 18px); }
     @media (min-width:768px){ .hero-extraordinary{ padding: 0 40px; } }
     @media (min-width:1024px){ .hero-extraordinary{ padding: 0 64px; } }
-    .hero-sub { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 700; color: var(--black);
+    .hero-sub { font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 700; color: var(--white);
       letter-spacing: 0.06em; padding: 0 24px; margin-top: clamp(12px, 1.3vw, 20px);
       font-size: clamp(18px, 1.7vw, 28px); }
     @media (min-width:768px){ .hero-sub{ padding: 0 40px; } }
     @media (min-width:1024px){ .hero-sub{ padding: 0 64px; } }
-    .hero-body { font-family: 'Inter', 'Noto Sans TC', sans-serif; font-weight: 400; color: var(--black);
-      opacity: 0.72; padding: 0 24px; margin-top: clamp(12px, 1.4vw, 20px);
-      font-size: clamp(12.5px, 1.02vw, 15px); line-height: 1.85; max-width: 480px; letter-spacing: 0.01em;
+    .hero-body { font-family: 'Inter', 'Noto Sans TC', sans-serif; font-weight: 400; color: var(--white);
+      opacity: 0.85; padding: 0 24px; margin-top: clamp(12px, 1.4vw, 20px);
+      font-size: clamp(12.5px, 1.02vw, 15px); line-height: 1.42; max-width: 480px; letter-spacing: 0.01em;
       text-wrap: pretty; }
     @media (min-width:768px){ .hero-body{ padding: 0 40px; } }
     @media (min-width:1024px){ .hero-body{ padding: 0 64px; max-width: 620px; } }
 
     @media (max-width: 1023px) {
-      .hero-people { top: 16%; object-position: 68% 50%; transform-origin: 100% 60%; transform: scale(1.24); }
+      .hero-people { top: 16%; object-position: 84% 50%; transform-origin: 50% 50%; }
     }
     @media (min-width: 1024px) {
-      .hero-people { top: auto; right: 1vw; bottom: -20vh; left: auto; width: auto; height: 124vh;
+      .hero-people { top: auto; right: -4vw; bottom: -20vh; left: auto; width: auto; height: 124vh;
         object-fit: contain; transform-origin: 100% 100%; }
     }
 
     @media (max-width: 639px) {
       .hero-text-block { padding-top: 96px !important; }
-      .hero-extraordinary { font-size: clamp(30px, 8.6vw, 44px) !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: anywhere !important; line-height: 1.0 !important; max-width: 56vw !important; text-wrap: balance; }
+      .hero-people { object-position: 78% 50% !important; }
+      .hero-extraordinary { font-size: clamp(26px, 7vw, 38px) !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: anywhere !important; line-height: 1.04 !important; max-width: 60vw !important; text-wrap: balance; }
     }
     @media (min-width: 640px) and (max-width: 1023px) {
       .hero-text-block { padding-top: 110px !important; }
-      .hero-extraordinary { font-size: clamp(36px, 5.4vw, 58px) !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: anywhere !important; line-height: 0.99 !important; max-width: 62vw !important; text-wrap: balance; }
+      .hero-people { object-position: 94% 50% !important; }
+      .hero-extraordinary { font-size: clamp(40px, 6vw, 66px) !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: anywhere !important; line-height: 0.99 !important; max-width: 62vw !important; text-wrap: balance; }
     }
     @media (min-width: 1024px) {
       .hero-text-block { padding-top: calc(26vh - 50px) !important; }
-      .hero-extraordinary { font-size: clamp(46px, 4.7vw, 76px) !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: anywhere !important; line-height: 0.95 !important; max-width: 56vw !important; text-wrap: balance; }
+      .hero-extraordinary { font-size: clamp(52px, 5.3vw, 86px) !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: anywhere !important; line-height: 0.95 !important; max-width: 56vw !important; text-wrap: balance; }
     }
 
     /* ---------- Rising image (scroll-driven, fixed) ---------- */
@@ -599,9 +601,9 @@
     const heroPeople = document.querySelector('.hero-people');
     const heroHouse = document.querySelector('.hero-house img');
     const heroPeopleSmall = window.matchMedia('(max-width: 1023px)').matches;
-    const heroPeopleScale = heroPeopleSmall ? 1.24 : 1;
+    const heroPeopleScale = 1;
     const heroPeopleDrop = heroPeopleSmall ? window.innerHeight * 0.05 : 0;
-    const heroPeopleShiftX = heroPeopleSmall ? window.innerWidth * 0.055 : 0;
+    const heroPeopleShiftX = heroPeopleSmall ? window.innerWidth * 0.0 : 0;
     function updateHeroParallax() {
       if (!heroBg || !heroPeople) return;
       const y = window.scrollY;

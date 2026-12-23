@@ -12,10 +12,6 @@
   --moss-deep:#4C583C;
   --clay:#A9714F;
   --clay-deep:#7C4E34;
-  --danger:#A33A2B;
-  --ok-bg:#EDF0E2;
-  --ok-line:#C3CDB2;
-  --ok-text:#44543B;
   --font-serif:"Noto Serif TC","Songti TC","PingFang TC",serif;
   --font-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --max:1200px;
@@ -363,66 +359,6 @@ section[id],article[id]{scroll-margin-top:104px}
 
 /* contact */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,6vw,76px);align-items:start}
-.form-intro{margin-bottom:24px;font-size:13.5px;color:var(--muted)}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
-.field{display:flex;flex-direction:column;min-width:0}
-.field--full{grid-column:1 / -1}
-.field label{display:block;margin-bottom:7px;font-size:12.5px;font-weight:500;letter-spacing:.06em;color:var(--ink-soft)}
-.field .req{color:var(--clay-deep);margin-left:3px}
-.field .hint{display:block;margin-top:6px;font-size:12px;line-height:1.6;color:var(--muted)}
-.field input,.field select,.field textarea{
-  width:100%;
-  min-height:48px;
-  padding:10px 12px;
-  font:inherit;
-  font-size:15px;
-  color:var(--text);
-  background:var(--paper-light);
-  border:1px solid var(--line);
-  border-radius:0;
-  transition:border-color .18s ease-out,background-color .18s ease-out;
-}
-.field textarea{min-height:116px;resize:vertical;line-height:1.7}
-.field select{
-  appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%234C583C' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;
-  background-position:right 13px center;
-  background-size:12px;
-  padding-right:36px;
-}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--moss-deep);background:var(--paper-light)}
-.field input.invalid,.field select.invalid{border-color:var(--danger)}
-.err{display:block;margin-top:6px;font-size:12px;line-height:1.6;color:var(--danger)}
-.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:24px}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  min-height:50px;
-  padding:0 26px;
-  border:1px solid var(--ink);
-  border-radius:0;
-  background:var(--ink);
-  color:var(--paper-light);
-  font-size:14.5px;
-  font-weight:500;
-  letter-spacing:.08em;
-  text-decoration:none;
-  cursor:pointer;
-  transition:background-color .2s ease-out,border-color .2s ease-out,color .2s ease-out,transform .2s ease-out;
-}
-.btn svg{width:16px;height:16px}
-.btn:hover{background:var(--moss-deep);border-color:var(--moss-deep)}
-.btn:active{transform:translateY(1px)}
-.form-actions .note{font-size:12px;line-height:1.7;color:var(--muted);max-width:30ch}
-.form-success{display:flex;gap:14px;margin-top:24px;padding:18px 20px;border:1px solid var(--ok-line);background:var(--ok-bg)}
-.form-success svg{width:22px;height:22px;flex:none;margin-top:3px;color:var(--ok-text)}
-.form-success strong{display:block;font-family:var(--font-serif);font-size:16.5px;font-weight:600}
-.form-success p{margin-top:4px;font-size:13px;line-height:1.7;color:var(--ok-text)}
-.form-success button{margin-top:8px;padding:0;border:0;background:none;font-size:12.5px;font-weight:500;color:var(--ok-text);text-decoration:underline;cursor:pointer}
-
 .info-block{padding-top:22px;border-top:1px solid var(--line)}
 .info-block:first-child{padding-top:0;border-top:0}
 .info-block + .info-block{margin-top:26px}
@@ -522,8 +458,6 @@ section[id],article[id]{scroll-margin-top:104px}
   .steps-list li{grid-template-columns:44px minmax(0,1fr);gap:12px 16px}
   .steps-list p{grid-column:2}
   .entry-media{margin-inline:0}
-  .form-grid{grid-template-columns:1fr}
-  .field--full{grid-column:auto}
   .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
   .footer-col:last-child{grid-column:1 / -1}
   .footer-bottom{flex-direction:column}
