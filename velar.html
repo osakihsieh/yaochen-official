@@ -293,37 +293,45 @@
     }
 
     /* ---------- Footer ---------- */
-    .site-footer { position: relative; z-index: 26; background: var(--teal-deep);
-      border-top: 1px solid rgba(29,33,36,0.12);
-      padding: clamp(56px, 8vw, 104px) 0 clamp(22px, 3vw, 32px); }
-    .footer-inner { padding: 0 24px; }
+    .site-footer { position: relative; z-index: 26; background: #e9e0d0;
+      border-top: 1px solid rgba(42,38,32,0.14); color: var(--ink);
+      padding: clamp(48px, 7vw, 88px) 0 clamp(250px, 40vh, 470px); overflow: hidden; }
+    .footer-house { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0;
+      height: clamp(230px, 36vh, 430px); overflow: hidden; pointer-events: none;
+      opacity: 0; transition: opacity 0.45s ease; }
+    .footer-house.is-on { opacity: 1; }
+    .footer-house img { position: absolute; left: 50%; top: 0; width: max(100%, 1400px); height: auto;
+      max-width: none; display: block; transform: translate(-50%, -38.37%); }
+    .footer-house::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, #e9e0d0 0%, rgba(233,224,208,0) 16%); }
+    .footer-inner { position: relative; z-index: 1; padding: 0 24px; }
     @media (min-width:768px){ .footer-inner{ padding: 0 40px; } }
     @media (min-width:1024px){ .footer-inner{ padding: 0 64px; } }
-    .footer-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-      gap: clamp(24px, 4vw, 48px); padding-bottom: clamp(40px, 5vw, 64px);
-      border-bottom: 1px solid rgba(29,33,36,0.14); }
+    .footer-top { text-align: center; padding-bottom: clamp(32px, 4vw, 56px);
+      border-bottom: 1px solid rgba(42,38,32,0.16); }
     .footer-logo { display: inline-block; font-family: 'Syne', 'Noto Sans TC', sans-serif; font-weight: 900;
       font-size: clamp(44px, 6vw, 88px); line-height: 0.9; letter-spacing: -0.03em;
-      color: var(--black); transition: opacity 0.2s ease; }
+      color: var(--ink); transition: opacity 0.2s ease; }
     .footer-logo:hover { opacity: 0.72; }
     .footer-logo:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
-    .footer-tag { max-width: 340px; font-size: 14px; line-height: 1.9; letter-spacing: 0.02em;
-      color: rgba(29,33,36,0.62); text-align: right; }
+    .footer-tag { max-width: none; margin: 0 auto; text-align: center; white-space: nowrap;
+      font-size: clamp(10.5px, 0.9vw + 0.35rem, 16px);
+      letter-spacing: clamp(0.12em, 1.1vw, 0.9em);
+      color: rgba(42,38,32,0.66); }
     .footer-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(24px, 4vw, 48px); padding: clamp(40px, 5vw, 64px) 0;
-      border-bottom: 1px solid rgba(29,33,36,0.14); }
+      border-bottom: 1px solid rgba(42,38,32,0.16); }
     .footer-col h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
-      color: rgba(29,33,36,0.55); margin-bottom: 16px; }
+      color: rgba(42,38,32,0.55); margin-bottom: 16px; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .footer-col a { font-size: 14px; line-height: 1.6; color: var(--onTeal); }
-    .footer-col a:hover { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+    .footer-col a { font-size: 14px; line-height: 1.6; color: var(--ink); }
+    .footer-col a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
     .footer-col a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    .footer-col address { font-style: normal; font-size: 14px; line-height: 1.8; color: var(--onTeal); }
-    .footer-col .legal { display: block; margin-top: 10px; font-size: 12.5px; color: rgba(29,33,36,0.55); line-height: 1.8; }
+    .footer-col address { font-style: normal; font-size: 14px; line-height: 1.8; color: var(--ink); }
+    .footer-col .legal { display: block; margin-top: 10px; font-size: 12.5px; color: rgba(42,38,32,0.55); line-height: 1.8; }
     .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      padding-top: clamp(18px, 2.4vw, 24px); font-size: 12px; letter-spacing: 0.03em; color: rgba(29,33,36,0.55); }
+      padding-top: clamp(18px, 2.4vw, 24px); font-size: 12px; letter-spacing: 0.03em; color: rgba(42,38,32,0.62); }
     @media (max-width: 1023px) { .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 639px) { .footer-tag { text-align: left; } }
 
     @media (prefers-reduced-motion: reduce) {
       .preloader, .hero-text-block, .house-inner { transition-duration: 0.01s !important; }
@@ -493,8 +501,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-top">
-        <a class="footer-logo" href="index.html">耀辰倉儲</a>
-        <p class="footer-tag">跨境物流整合服務。<br>從海外到台灣，一段一段接好。</p>
+        <p class="footer-tag">跨境物流整合服務。從海外到台灣，一段一段接好。</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -535,6 +542,7 @@
         <span>影像沿用參考站素材，正式上線前請替換為自家影像。</span>
       </div>
     </div>
+    <div class="footer-house" aria-hidden="true"><img src="assets/velar/house-cut.png" alt="" width="1200" height="675"></div>
   </footer>
 
   <script>
@@ -666,10 +674,22 @@
       houseWrap.style.transform = `translate(${currentX}px, ${currentY}px) scale(${currentScale})`;
       houseWrap.style.transformOrigin = 'top left';
     }
-    window.addEventListener('scroll', () => { updateNavColor(); updateHeroParallax(); updateHousePosition(); }, { passive: true });
-    window.addEventListener('resize', () => { updateHeroParallax(); updateHousePosition(); }, { passive: true });
+    /* ---------- Footer rooftop parallax (fixed) ---------- */
+    const siteFooterEl = document.querySelector('.site-footer');
+    const footerHouseEl = document.querySelector('.footer-house');
+    function updateFooterParallax() {
+      if (!siteFooterEl || !footerHouseEl) return;
+      const vh = window.innerHeight;
+      const r = siteFooterEl.getBoundingClientRect();
+      const bh = footerHouseEl.offsetHeight || 260;
+      footerHouseEl.classList.toggle('is-on', r.top < vh - bh);
+    }
+
+    window.addEventListener('scroll', () => { updateNavColor(); updateHeroParallax(); updateHousePosition(); updateFooterParallax(); }, { passive: true });
+    window.addEventListener('resize', () => { updateHeroParallax(); updateHousePosition(); updateFooterParallax(); }, { passive: true });
     updateNavColor();
     updateHeroParallax();
+    updateFooterParallax();
 
     /* ---------- CountUp (IntersectionObserver) ---------- */
     const nums = document.querySelectorAll('.s2-num');
