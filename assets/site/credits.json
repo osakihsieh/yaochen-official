@@ -1,0 +1,33 @@
+{
+  "note": "服務頁五張作業情境照為 AI 生成之示意影像，人物設定為台灣華人，非耀辰倉儲實際作業照片；正式上線前建議替換為自家拍攝的現場照片。",
+  "provider": "OpenDesign Cloud",
+  "model": "vela/gpt-image-2",
+  "generatedAt": "2026-12-28",
+  "files": [
+    {
+      "file": "service-air.jpg",
+      "role": "01 海外運輸",
+      "prompt": "台灣華人男性工作人員以電動拖板車把打包好的棧板貨物送上貨車，準備轉運"
+    },
+    {
+      "file": "service-port.jpg",
+      "role": "02 到港提貨",
+      "prompt": "貨櫃車停靠倉庫月台，兩名台灣華人工作人員掃描點收卸下的貨物"
+    },
+    {
+      "file": "service-warehouse.jpg",
+      "role": "03 倉儲作業",
+      "prompt": "台灣華人女性倉庫人員以條碼掃描器讀取貨箱標籤，桌上有標籤機與待出貨包裹"
+    },
+    {
+      "file": "service-payment.jpg",
+      "role": "05 金流回款",
+      "prompt": "台灣華人女性辦公室人員核對出貨單、帳款文件與筆電"
+    },
+    {
+      "file": "service-return.jpg",
+      "role": "06 逆物流",
+      "prompt": "台灣華人女性倉庫人員在作業台上檢查退回的商品與紙箱"
+    }
+  ]
+}
